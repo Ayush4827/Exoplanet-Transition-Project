@@ -1,147 +1,136 @@
-# Exoplanet Transit Detection: Winter Project
+# Exoplanet Transit Detection and Characterisation
 
-**Astronomy Club · 4-week winter project · open to all UG and PG students · no experience required**
+**Project:** Exoplanet Transit Detection using Kepler/TESS Photometric Data  
+**Target Star:** Pi Mensae (π Mensae)  
+**Planet of Interest:** π Mensae c  
+**Repository:** [exoplanet-transit-winter-project](https://github.com/Nightwings24/exoplanet-transit-winter-project)
 
-Find a planet in NASA data, measure it, and then measure how good *you* are at finding planets.
+## 1. Project Overview
 
-Over four weeks you will build your own pipeline. It downloads Kepler/TESS light curves from
-[MAST](https://archive.stsci.edu/), detrends them, searches them with **Box Least Squares**, and fits a
-transit to measure the **planet's radius**. Then comes the twist: you inject thousands of fake planets
-of known size and period, and measure what fraction your pipeline recovers. That fraction is your
-pipeline's **detection efficiency** (completeness), the same quantity the Kepler team measured to
-calibrate its final catalogue.
+This project aims to detect and characterise exoplanets using photometric observations from space telescopes such as NASA's Kepler and TESS missions.
 
-📘 **Start with the project guide:** [`docs/exoplanet_project_guide.pdf`](docs/exoplanet_project_guide.pdf)
-(week-by-week plan, the science, setup, rubric, target list, and an annotated resource list).
-Links only: [`docs/RESOURCES.md`](docs/RESOURCES.md).
+The primary objective is to analyse stellar light curves, identify periodic reductions in stellar brightness caused by planetary transits, and estimate important planetary parameters.
 
----
+The project focuses on developing a reproducible scientific workflow involving astronomical data acquisition, preprocessing, transit detection, model fitting, and validation.
 
-## The four weeks
+## 2. Objectives
 
-| Week | Theme | You finish with | Notebook |
-|---|---|---|---|
-| 1 | **Foundations** | Python basics, Git, transit physics, a real Kepler light curve, your own target | [00](notebooks/00_python_crash_course.ipynb) · [01](notebooks/01_download_and_plot.ipynb) |
-| 2 | **Find it** | Detrending + BLS; Kepler-10 b recovered blind; your target searched | [02](notebooks/02_detrend_and_bls.ipynb) |
-| 3 | **Measure it** | Transit fit, error bars, planet radius compared with literature | [03](notebooks/03_fit_transit_radius.ipynb) |
-| 4 | **Know your limits** | Injection–recovery completeness map, a controlled experiment, final report | [04](notebooks/04_injection_recovery.ipynb) |
+- Retrieve real astronomical observations from NASA's MAST archive.
+- Understand and analyse stellar photometric light curves.
+- Perform data cleaning, quality filtering, and normalisation.
+- Apply detrending techniques to remove instrumental and stellar variability.
+- Detect periodic transit signals using the Box Least Squares (BLS) algorithm.
+- Fit transit models to estimate planetary parameters.
+- Validate detection reliability using injection-recovery experiments.
 
-## Dates and submission
+## 3. Current Work Completed
 
-The project starts on **Monday 7 December 2026**. All deadlines are **23:59 IST**.
+### A. Repository Setup and Environment
 
-| Week | Dates | Due (Sunday, 23:59 IST) |
-|---|---|---|
-| 1 | 7–13 Dec 2026 | Checkpoint 1: repo created, first light curve plotted, target chosen |
-| 2 | 14–20 Dec 2026 | Checkpoint 2: Kepler-10 b periodogram and folded transit, period recovered |
-| 3 | 21–27 Dec 2026 | Checkpoint 3: planet radius with error bar vs. published value; Methods draft |
-| 4 | 28 Dec 2026 – 3 Jan 2027 | **Final submission:** repo tagged `v1.0`, report PDF, completeness map |
+- Cloned the official project repository.
+- Configured the Python environment in Google Colab.
+- Installed the required scientific Python libraries:
+  - `lightkurve`
+  - `batman-package`
+  - `wotan`
+  - `tqdm`
+- Imported NumPy and Matplotlib.
+- Configured the repository's `src` directory for accessing the `transitpipe` package.
 
-**How to submit:** use the project's submission **Google Form** (link in the project announcements). For each
-checkpoint, submit your public repo link and the commit or tag to review. For the final submission, push the report
-PDF to `report/` in your repo, tag `v1.0`, and submit the repo link and tag. There is no separate portal.
+### B. Python Fundamentals
 
-**Who can join:** all undergraduate and postgraduate students (BTech, BS, MSc, MTech, PhD), from any institute.
-Postgraduates follow the *juniors & seniors* expectations in the guide.
+Worked through the introductory Python notebook (Notebook 00), covering the programming fundamentals required for subsequent astronomical data analysis.
 
-Core track: **10–15 h/week** (two club sessions + self-paced). Every week has a *Going further*
-section for anyone who can work full-time.
+The work was developed in a separate Jupyter notebook; integration into the main repository is pending verification.
 
-### Open in Colab (zero install)
+### C. Target Selection
 
-| | |
+Selected **Pi Mensae (π Mensae)** as the target star, with particular interest in its confirmed exoplanet π Mensae c.
+
+The target provides an opportunity to investigate transit photometry using real space-telescope observations.
+
+### D. Initial Photometric Data Analysis
+
+Prepared the initial analysis workflow for the target using Lightkurve.
+
+The planned analysis includes:
+
+- Searching and downloading TESS observations.
+- Extracting PDCSAP and SAP flux measurements.
+- Normalising the observed flux.
+- Plotting the stellar light curve.
+- Identifying observational gaps.
+- Estimating photometric noise.
+- Examining short-duration sections of the light curve.
+- Investigating periodic variability using a Lomb–Scargle periodogram.
+
+The initial analysis code has been prepared, but the complete execution and validation of these steps remain in progress.
+
+## 4. Technology Stack
+
+| Technology | Purpose |
 |---|---|
-| 00 Python crash course | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Nightwings24/exoplanet-transit-winter-project/blob/main/notebooks/00_python_crash_course.ipynb) |
-| 01 Download & plot | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Nightwings24/exoplanet-transit-winter-project/blob/main/notebooks/01_download_and_plot.ipynb) |
-| 02 Detrend & BLS | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Nightwings24/exoplanet-transit-winter-project/blob/main/notebooks/02_detrend_and_bls.ipynb) |
-| 03 Fit & radius | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Nightwings24/exoplanet-transit-winter-project/blob/main/notebooks/03_fit_transit_radius.ipynb) |
-| 04 Injection–recovery | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Nightwings24/exoplanet-transit-winter-project/blob/main/notebooks/04_injection_recovery.ipynb) |
+| Python | Primary programming language |
+| NumPy | Numerical computations |
+| Pandas | Data manipulation |
+| Matplotlib | Scientific visualisation |
+| Lightkurve | Astronomical light-curve analysis |
+| Astropy | Astronomical computations |
+| Batman | Transit light-curve modelling |
+| Wotan | Light-curve detrending |
+| SciPy | Scientific computing |
+| Google Colab / Jupyter | Development environment |
+
+## 5. Planned Methodology
+
+The project will follow this workflow:
+
+1. **Data Acquisition:** Retrieve photometric observations from MAST.
+2. **Data Preprocessing:** Remove invalid observations, handle quality flags, and normalise flux.
+3. **Detrending:** Remove long-term instrumental and stellar variability.
+4. **Transit Detection:** Apply the Box Least Squares algorithm to identify periodic transit signals.
+5. **Transit Modelling:** Fit a physical transit model to the detected signal.
+6. **Parameter Estimation:** Estimate orbital period, transit depth, duration, and other relevant parameters.
+7. **Validation:** Perform injection-recovery experiments to evaluate detection sensitivity and reliability.
+
+## 6. Expected Outcomes
+
+The final project aims to produce:
+
+- Cleaned and detrended stellar light curves.
+- Visualisation of potential transit events.
+- Periodicity analysis and BLS periodograms.
+- Best-fit transit models.
+- Estimated planetary and orbital parameters.
+- Validation results through injection-recovery experiments.
+- A reproducible end-to-end exoplanet detection pipeline.
+
+## 7. Project Status
+
+**Current stage:** Initial setup and target-specific data analysis.
+
+| Component | Status |
+|---|---|
+| Repository setup | Completed |
+| Python environment setup | Completed |
+| Python fundamentals notebook | Developed separately |
+| Target selection (π Mensae) | Completed |
+| Initial target-analysis code | Prepared |
+| Complete light-curve analysis | In progress |
+| Data preprocessing and detrending | Pending |
+| BLS transit detection | Pending |
+| Transit model fitting | Pending |
+| Planetary parameter estimation | Pending |
+| Injection-recovery validation | Pending |
+
+## 8. References and Data Sources
+
+- [NASA MAST Archive](https://mast.stsci.edu/)
+- [TESS Mission](https://science.nasa.gov/mission/tess/)
+- [Kepler Mission](https://science.nasa.gov/mission/kepler/)
+- [Lightkurve Documentation](https://lightkurve.github.io/lightkurve/)
+- [Astropy Documentation](https://docs.astropy.org/)
 
 ---
 
-## Quick start (local)
-
-```bash
-git clone https://github.com/<you>/exoplanet-transit-winter-project.git
-cd exoplanet-transit-winter-project
-
-# with conda
-conda env create -f environment.yml && conda activate exotransit
-# or with plain pip (Python >= 3.9)
-python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-
-pip install -e .          # makes `import transitpipe` work everywhere
-pytest -q                 # 13 tests, offline, ~10 s
-```
-
-Run the whole pipeline from the command line:
-
-```bash
-# offline demo: fake star + fake 2.5 R_earth planet
-python scripts/run_baseline.py --synthetic
-
-# real data: Kepler-10 b
-python scripts/run_baseline.py --target "Kepler-10" --mission Kepler --quarter 3 4 \
-    --exptime long --rstar 1.065 --rstar-err 0.009 --max-period 10 --window 0.5
-
-# real data: pi Mensae c (TESS), physical batman model with a stellar-density prior
-python scripts/run_baseline.py --target "pi Men" --mission TESS --sector 1 --exptime 120 \
-    --rstar 1.10 --rstar-err 0.02 --mstar 1.09 --mstar-err 0.05 --model batman
-
-# the twist: injection-recovery
-python scripts/run_injection_recovery.py --synthetic --fast
-```
-
-Each script writes its figures and a `result.json` or `injections.csv` to `results/`. That folder is git-ignored.
-
-## What is in here
-
-```
-src/transitpipe/      the teaching package (short, readable, tested)
-  io.py               LightCurve container; MAST download via lightkurve; CSV
-  detrend.py          median / Savitzky-Golay / biweight; gaps; sigma clip; masked 2nd pass
-  search.py           Box Least Squares (astropy), period grid, SDE/SNR, multi-planet, aliases
-  fit.py              trapezoid + batman transit fits, error bars, density prior, bootstrap
-  inject.py           synthetic light curves, injection-recovery engine, completeness maps
-  plotting.py         raw/trend, periodogram, folded transit, efficiency curve
-  utils.py            constants, depth -> radius, durations, stellar density, folding
-notebooks/            one notebook per milestone, with exercises and checkpoints
-scripts/              command-line versions of the baseline and the injection-recovery
-tests/                physics facts + an end-to-end "inject a planet, find it" test
-docs/                 project guide (PDF + LaTeX), references.bib, RESOURCES.md, report template
-```
-
-## Reference results
-
-These were produced with this code and serve as the answer key for the shared target:
-
-| Target | Data / model | Found P | Measured Rp | Published |
-|---|---|---|---|---|
-| Kepler-10 b | Kepler Q3–4, trapezoid | 0.83766 d | 1.49 ± 0.02 R⊕ | 1.47 R⊕ |
-| Kepler-10 b | same, batman + ρ★ prior | 0.83766 d | 1.45 ± 0.02 R⊕ (b = 0.36) | 1.47 R⊕ |
-| π Men c | TESS S1, batman + ρ★ prior | 6.2672 d | 1.92 ± 0.04 R⊕ (b = 0.57) | 2.04 R⊕ |
-
-## Building the guide PDF
-
-```bash
-cd docs
-latexmk -pdf exoplanet_project_guide.tex
-# or: pdflatex, bibtex, pdflatex, pdflatex
-```
-
-The guide compiles with a basic TeX Live install and on Overleaf. It uses Palatino-style fonts when
-`newpx` is installed and falls back to Latin Modern otherwise.
-
-## Making it your own
-
-1. Click **Use this template** at the top of this page to create your own repo. That repo is your portfolio piece.
-2. Add a `LOG.md` and commit at least once per working session.
-3. Replace this README's top section with *your* project: target, headline numbers, one figure, and how to reproduce them.
-4. Tag `v1.0` and submit the form by Sunday 3 January 2027, 23:59 IST.
-
-## Credits and licence
-
-MIT licence (see `LICENSE`). Built on [Lightkurve](https://lightkurve.github.io/lightkurve/),
-[Astropy](https://www.astropy.org/), [batman](https://lkreidberg.github.io/batman/docs/html/index.html)
-and [wotan](https://github.com/hippke/wotan). This work uses data from the Kepler and TESS missions,
-obtained from MAST at the Space Telescope Science Institute.
+*This repository documents the ongoing development of an exoplanet transit detection and characterisation pipeline. Results and methodology will be updated as the project progresses.*
